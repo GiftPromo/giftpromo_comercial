@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gift Promo — Proposta Revittalize Clínica de Estética</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Jockey+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gp-teal: #027373;
+      --gp-teal-light: #3BBAB5;
+      --gp-gold: #FFB600;
+      --gp-cream: #FFEEC5;
+      --gp-bg: #FEFDFD;
+      --gp-surface: #ffffff;
+      --gp-muted: #4a5c5c;
+      --gp-text: #1a2e2e;
+      --gp-border: #e0ebe9;
+      --radius: 14px;
+      --shadow: 0 12px 40px rgba(2, 115, 115, 0.08);
+      --font: "Raleway", system-ui, sans-serif;
+      --font-display: "Jockey One", "Raleway", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--gp-bg);
+      color: var(--gp-text);
+      line-height: 1.6;
+    }
+    .site-header {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--gp-cream);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f0e6c8;
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 980px; margin: 0 auto;
+    }
+    .site-header img { height: 56px; width: auto; display: block; }
+    .site-header .badge {
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--gp-teal);
+      background: var(--gp-cream); padding: 6px 12px; border-radius: 999px;
+    }
+    .deck { max-width: 980px; margin: 0 auto; padding: 28px 20px 130px; }
+    .nav-dots {
+      position: fixed; right: 18px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 10px; z-index: 100;
+    }
+    .nav-dots a {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--gp-border); transition: 0.2s;
+      border: 2px solid transparent;
+    }
+    .nav-dots a.active, .nav-dots a:hover {
+      background: var(--gp-teal-light);
+      border-color: var(--gp-teal);
+      transform: scale(1.15);
+    }
+    .toolbar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--gp-surface); border-top: 1px solid var(--gp-border);
+      padding: 14px 20px; display: flex; justify-content: center; gap: 12px; z-index: 100;
+      box-shadow: 0 -4px 24px rgba(2, 115, 115, 0.06);
+    }
+    .toolbar button {
+      font-family: var(--font); font-weight: 600;
+      border: 2px solid var(--gp-border); background: var(--gp-surface);
+      padding: 11px 22px; border-radius: 999px; cursor: pointer; font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    .toolbar button:hover { border-color: var(--gp-teal-light); color: var(--gp-teal); }
+    .toolbar button.primary {
+      background: linear-gradient(135deg, var(--gp-teal) 0%, var(--gp-teal-light) 100%);
+      color: #fff; border-color: transparent;
+    }
+    .toolbar button.primary:hover { filter: brightness(1.05); color: #fff; }
+    section.slide {
+      min-height: min(82vh, 700px);
+      background: var(--gp-surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 48px 44px;
+      margin-bottom: 28px;
+      scroll-margin-top: 80px;
+      border: 1px solid var(--gp-border);
+      position: relative; overflow: hidden;
+    }
+    section.slide::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--gp-teal), var(--gp-teal-light), var(--gp-gold));
+    }
+    section.slide.hero {
+      background: linear-gradient(135deg, var(--gp-teal) 0%, #038f8f 45%, var(--gp-teal-light) 100%);
+      color: #fff; border: none; min-height: min(78vh, 640px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 56px 48px;
+    }
+    section.slide.hero::before { display: none; }
+    .hero-copy {
+      width: 100%; max-width: 42rem;
+    }
+    .hero .logo-hero {
+      height: 100px; width: auto; margin: 0 0 36px;
+      display: block; filter: none;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 2.75rem); font-weight: 700;
+      margin: 0 0 20px; line-height: 1.15;
+    }
+    .hero h1 .accent { color: var(--gp-gold); }
+    .hero .sub {
+      font-size: clamp(1.05rem, 2vw, 1.2rem); opacity: 0.95;
+      max-width: 36em; font-weight: 400; line-height: 1.55;
+    }
+    .hero .meta {
+      margin-top: 36px; font-size: 1rem; max-width: 36em;
+      padding: 16px 20px; background: rgba(255,255,255,0.12);
+      border-radius: 10px; border-left: 4px solid var(--gp-gold);
+    }
+    @media (max-width: 800px) {
+      section.slide.hero { min-height: auto; padding: 40px 28px; }
+      .hero .logo-hero { height: 80px; margin-bottom: 28px; }
+    }
+    h2 {
+      font-size: 1.6rem; font-weight: 700; margin-bottom: 10px;
+      color: var(--gp-teal);
+    }
+    h2::after {
+      content: ""; display: block; width: 48px; height: 3px;
+      background: var(--gp-gold); margin-top: 8px; border-radius: 2px;
+    }
+    h3 { font-size: 1.08rem; font-weight: 700; margin: 20px 0 8px; color: var(--gp-text); }
+    p.lead { font-size: 1.05rem; color: var(--gp-muted); margin-bottom: 22px; max-width: 52em; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      section.slide { padding: 32px 22px; }
+      .nav-dots { display: none; }
+      .site-header .badge { display: none; }
+    }
+    .card {
+      border: 1px solid var(--gp-border); border-radius: var(--radius);
+      padding: 20px 18px; background: var(--gp-bg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { border-color: var(--gp-teal-light); box-shadow: 0 6px 20px rgba(59, 186, 181, 0.12); }
+    .card.highlight {
+      border-color: var(--gp-teal-light);
+      background: linear-gradient(180deg, #f0faf9 0%, var(--gp-surface) 100%);
+    }
+    .card h3 { margin-top: 0; }
+    .tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.07em; padding: 5px 10px; border-radius: 6px;
+      background: var(--gp-cream); color: var(--gp-teal); margin-bottom: 10px;
+    }
+    ol.steps { padding-left: 1.25rem; }
+    ol.steps li { margin-bottom: 12px; padding-left: 4px; }
+    ol.steps li::marker { color: var(--gp-teal); font-weight: 700; }
+    .price-box {
+      border: 2px solid var(--gp-teal-light); border-radius: var(--radius);
+      padding: 8px 24px 16px; margin-top: 16px;
+      background: linear-gradient(180deg, #f0faf9 0%, #fff 100%);
+    }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+      padding: 18px 0; border-bottom: 1px solid var(--gp-border);
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-row .val {
+      font-size: 1.4rem; font-weight: 700; color: var(--gp-teal);
+      white-space: nowrap;
+    }
+    .price-row.featured .val { color: var(--gp-gold); font-size: 1.55rem; }
+    .note { font-size: 0.88rem; color: var(--gp-muted); margin-top: 10px; }
+    .audio-block {
+      border-left: 4px solid var(--gp-gold); padding: 18px 22px;
+      background: var(--gp-cream); margin: 18px 0; border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .audio-block strong { display: block; margin-bottom: 6px; color: var(--gp-teal); }
+    ul.check { list-style: none; }
+    ul.check li { margin-bottom: 8px; padding-left: 1.6em; position: relative; }
+    ul.check li::before {
+      content: ""; position: absolute; left: 0; top: 0.35em;
+      width: 1em; height: 1em; border-radius: 50%;
+      background: var(--gp-teal-light);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E");
+      background-size: 70%; background-repeat: no-repeat; background-position: center;
+    }
+    table.gp-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 12px; }
+    table.gp-table th {
+      padding: 12px; text-align: left;
+      background: var(--gp-teal); color: #fff; font-weight: 600;
+    }
+    table.gp-table th:first-child { border-radius: 8px 0 0 0; }
+    table.gp-table th:last-child { border-radius: 0 8px 0 0; }
+    table.gp-table td { padding: 10px 12px; border: 1px solid var(--gp-border); }
+    table.gp-table tr:nth-child(even) td { background: #f7fcfb; }
+    section.slide.footer-slide {
+      text-align: center; min-height: auto; padding: 48px 32px;
+      background: linear-gradient(180deg, var(--gp-surface) 0%, #f0faf9 100%);
+    }
+    section.slide.footer-slide .footer-logo {
+      height: 64px; width: auto; max-width: 100%;
+      object-fit: contain; margin: 0 auto 24px; display: block;
+    }
+    section.slide.footer-slide a { color: var(--gp-teal); font-weight: 600; }
+    section.slide.footer-slide a:hover { color: var(--gp-teal-light); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .pill {
+      font-size: 0.8rem; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+      background: var(--gp-cream); color: var(--gp-teal);
+    }
+    .step-num {
+      font-family: var(--font-display); font-size: 2rem; color: var(--gp-teal);
+      line-height: 1; margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="https://www.giftpromo.com.br" target="_blank" rel="noopener">
+      <img src="assets/giftpromo-logo-header.png" alt="Gift Promo" width="280" height="168" />
+    </a>
+    <span class="badge">Proposta comercial · 2026</span>
+  </header>
+
+  <nav class="nav-dots" aria-label="Seções">
+    <a href="#s1" title="Início"></a>
+    <a href="#s2" title="Projeto"></a>
+    <a href="#s3" title="Cartões"></a>
+    <a href="#s4" title="PDV"></a>
+    <a href="#s5" title="Plataforma"></a>
+    <a href="#s6" title="Investimento"></a>
+    <a href="#s7" title="Contato"></a>
+  </nav>
+
+  <div class="deck">
+    <section class="slide hero" id="s1">
+      <div class="hero-copy">
+        <img class="logo-hero" src="assets/giftpromo-logo.png" alt="Gift Promo" />
+        <h1>Programa de cartões presente para a <span class="accent">Revittalize</span></h1>
+        <p class="sub">Solução completa Gift Promo para duas unidades, com três linhas de cartão.</p>
+        <p class="meta">Preparado para <strong>Maria Clara</strong> · Revittalize Clínica de Estética</p>
+      </div>
+    </section>
+
+    <section class="slide" id="s2">
+      <h2>Projeto Revittalize</h2>
+      <p class="lead">Rede com <strong>2 clínicas</strong>, 3 tipos de cartão com regras distintas, operação unificada na plataforma PDV Fácil, e controle gerencial no painel administrativo.</p>
+      <div class="pill-row">
+        <span class="pill">2 PDVs</span>
+        <span class="pill">3 serviços / cartões</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">Operação</span>
+          <h3>2 pontos de venda (PDV)</h3>
+          <p>Cada clínica como loja na rede de aceitação. Ativação e resgate pelo <strong>PDV Fácil</strong> paralelo ao fluxo de caixa.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Gestão</span>
+          <h3>3 tipos de cartão</h3>
+          <p>Três <em>serviços</em> configurados na plataforma, cada um com arte, regras e relatórios próprios — sem misturar saldo entre programas.</p>
+        </div>
+      </div>
+      <div class="audio-block">
+        <strong>Importante</strong>
+        <ul>
+			<li>
+				"3 tipos de cartão" define as distintas facetas dos cartões que serão veiculados na Revittalize - Explicaremos com mais detalhes na seção <em>Três cartões, três estratégias</em>.
+			</li>
+			<li>
+				PDV Fácil é o sistema de gestão e movimentação dos cartões oferecido pela Gift Promo - Explicaremos com mais detalhes na seção <em>PDV Fácil</em>.
+			</li>.
+		</ul>
+      </div>
+    </section>
+
+    <section class="slide" id="s3">
+      <h2>Três cartões, três estratégias</h2>
+      <p class="lead">Segundo planejamento, o projeto Revittalize vai contar com 3 tipos bem definidos de cartões:</p>
+
+      <div class="grid-3">
+        <div class="card highlight">
+          <span class="tag">Cartão 1</span>
+          <h3>Cartão Presente (clássico)</h3>
+          <ul class="check">
+            <li>Arte genérica "Cartão Presente Revittalize"</li>
+			<li>Carga única. Não permite recarga</li>
+			<li>Cliente escolhe o valor que deseja carregar no momento da compra</li>
+            <li>Resgates parciais ou totais</li>
+			<li>Valor pode ser utilizado em qualquer serviço/produto oferecido pela Revittalize</li>
+            <li>Ideal para datas e “presente surpresa”</li>
+			<li>Retenção da venda indecisa</li>
+          </ul>
+        </div>
+        <div class="card highlight">
+          <span class="tag">Cartão 2</span>
+          <h3>Cartão Presente para "Pacotes/Procedimentos"</h3>
+          <ul class="check">
+			<li>Cada cartão = um pacote de serviços ou um procedimento pré determinado</li>
+			<li>Exemplos: "Cartão Lifiting Facial 5 Sessões", "Cartão Massagem Redutora 10 Sessões"
+			<li>Artes específicas de cada pacote</li>
+			<li>Valores pré-definidos de acordo com o pacote (ex.: R$ 299, R$ 499, R$ 999)</li>
+            <li>Facilita venda consultiva no balcão</li>
+            <li>Sem discussão de valor na hora da venda</li>
+          </ul>
+        </div>
+        <div class="card highlight">
+          <span class="tag">Cartão 3</span>
+          <h3>Cartão Consórcio</h3>
+          <ul class="check">
+            <li>Cartão com titular identificado (CPF/nome)</li>
+			<li>Recarregável</li>
+            <li>Arte institucional</li>
+			<li>Possibilidade de regras de fidelização como o cashback para engajar cliente</li>
+            <li>Limites de valores configuráveis</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Comparativo rápido</h3>
+      <table class="gp-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Presente Clássico</th>
+            <th>Pacotes</th>
+            <th>Consórcio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Valor na venda</strong></td><td>Aberto</td><td>Pré-definido</td><td>Por recarga</td></tr>
+          <tr><td><strong>Portador</strong></td><td>Ao portador</td><td>Ao portador</td><td>Nominal</td></tr>
+          <tr><td><strong>Recarga</strong></td><td>Não</td><td>Não</td><td>Sim</td></tr>
+          <tr><td><strong>Uso principal</strong></td><td>Presente</td><td>Pacotes promocionais</td><td>Consórcio</td></tr>
+		  <tr><td><strong>Validade (sugestão)</strong></td><td>6 meses</td><td>6 meses</td><td>1 ano (cada recarga)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="slide" id="s4">
+      <h2>PDV Fácil — como a equipe opera no dia a dia</h2>
+	  <p class="lead">Sistema proprietário da Gift Promo que funciona em qualquer navegador. É utilizado para consultar/movimentar os cartões e para acompanhamento gerencial. Mesmo fluxo para os três cartões; o sistema identifica o tipo de cartão pelo código de barras.</p>
+      <div class="grid-2">
+        <div class="card">
+          <p class="step-num">01</p>
+          <h3>Venda do cartão (crédito)</h3>
+          <ol class="steps">
+            <li>Cliente paga no caixa como qualquer produto (PIX, cartão, dinheiro).</li>
+            <li>Operador abre o <strong>PDV Fácil</strong>, lê o código no verso do cartão.</li>
+            <li>Informa valor a ser carregado ou confirma pacote fixo; no nominal, faz a coleta dos <strong>dados pessoais</strong> do cliente.</li>
+            <li>Cartão sai <strong>ativo com saldo</strong>; cliente recebe comprovante não fiscal.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <p class="step-num">02</p>
+          <h3>Resgate (débito)</h3>
+          <ol class="steps">
+            <li>Cliente apresenta o cartão na compra de procedimentos/produtos elegíveis.</li>
+            <li>Operador lê o código e informa o valor a debitar (parcial ou total).</li>
+            <li>Saldo atualizado na hora; cupom fiscal segue o fluxo normal da clínica.</li>
+          </ol>
+        </div>
+      </div>
+	  <h3>Ciclo financeiro (resumo)</h3>
+      <p>Cartão em exposição permanece <strong>inativo sem saldo</strong> até a venda — reduz risco de fraude. Rede exclusiva: somente aceito nas suas duas unidades.<br/>Na <strong>ativação</strong>, o valor entra como adiantamento de caixa (não declarável até resgate/expiração). No <strong>resgate</strong>, valor passa a ser reconhecido na operação. Saldo <strong>expirado</strong> pode gerar breakage conforme regras acordadas.</p>
+    </section>
+
+    <section class="slide" id="s5">
+      <h2>Plataforma, hotsite e suporte</h2>
+      <p class="lead">Controle total do programa pela Revittalize e pelos seus clientes.</p>
+      <ul class="check">
+        <li><strong>Plataforma Gift Promo</strong> — a mesma plataforma que possui o PDV Fácil oferece dashboard de vendas, relatórios completos e todas as informações para controle e gestão do projeto.</li>
+        <li><strong>Hotsite</strong> personalizado — destinado ao portador do cartão, permite que o mesmo faça consultas de saldo, extrato e validade de seu cartão.</li>
+        <li><strong>Atendimento</strong> — e-mail e WhatsApp, SLA pré acordados:</li>
+		<ul>
+			<li>Atendimento: Seg - Sex 08hs - 18hs</li>
+			<li>Dias úteis: 3hs (resolução de problemas/requisições)</li>
+			<li>Finais de semana/feriados: 2hs (atendimento), 6hs (resolução de problemas/requisições)</li>
+		</ul>
+      </ul>
+
+    </section>
+
+    <section class="slide" id="s6">
+      <h2>Investimento</h2>
+      <p class="lead">Base: tabela <strong>Microvarejo — até 5 lojas</strong> (adequada às 2 clínicas). Valores em reais; implantação única + mensalidade recorrente para os <strong>3 programas de cartão</strong>.</p>
+
+      <div class="price-box">
+        <div class="price-row">
+          <div>
+            <strong>Implantação + 100 cartões físicos (Modelo cartão de banco - PVC CR80)</strong>
+            <div class="note">Inclui: customização do projeto, arte dos cartões (até 5 artes), hotsite, cartões virtuais ilimitados, frete único nacional.</div>
+          </div>
+          <span class="val">R$ 3.500,00</span>
+        </div>
+        <div class="price-row featured">
+          <div>
+            <strong>Mensalidade — 3 programas de cartão ativos</strong>
+            <div class="note">Sustentação, manutenção e suporte para <strong>1 a 5 pontos de varejo</strong> (possibilidade de expansão) e os três serviços (presente, pacotes, nominal consórcio).</div>
+          </div>
+          <span class="val">R$ 500,00 / mês</span>
+        </div>
+      </div>
+
+      <h3 style="margin-top:28px;">Como ler a mensalidade de R$ 500</h3>
+      <div class="card">
+        <ul class="check">
+          <li><strong>O que é:</strong> fee fixo mensal pela operação da plataforma nos seus PDVs e nos <strong>3 projetos de cartão</strong> — não é “por cartão vendido”.</li>
+          <li><strong>O que inclui:</strong> hospedagem do ambiente, evoluções de sustentação, manutenção corretiva, suporte operacional (1ª e 2ª linha) dentro do SLA, até <strong>5 lojas</strong> na mesma rede.</li>
+          <li><strong>O que não inclui:</strong> reimpressão de lote grande de PVC além dos 100 da implantação, campanhas de marketing, customizações extras fora do escopo, integrações sob demanda.</li>
+          <li><strong>Três serviços:</strong> presente clássico, pacotes com valores fixos e nominal consórcio — cada um com regras, arte e relatórios na mesma conta Gift Promo.</li>
+			<li><strong>Tempo de implantação médio:</strong> 20 dias úteis.</li>
+			<li><strong>Contrato mínimo:</strong> 3 meses.</li>
+        </ul>
+      </div>
+
+      <h3>Escopo opcional (a combinar)</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Cartões físicos extras</h3>
+          <p>Acima de 100 unidades na implantação: cotar por unidade + frete. Produções futuras também devem ser orçadas por demanda. Cartões virtuais: ilimitados no pacote padrão.</p>
+        </div>
+        <div class="card">
+          <h3>Integração de Sistemas</h3>
+          <p>Automatização do processo de venda/resgate usando o sistema de PDV da Revittalize, eliminando a necessidade do uso do PDV Fácil nos fluxos de crédito/débito. Precisa ser analisado junto à empresa de PDV e orçado separadamente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide footer-slide" id="s7">
+      <img class="footer-logo" src="assets/giftpromo-logo-header.png" alt="Gift Promo" />
+      <h2 style="color:var(--gp-text);">Próximos passos</h2>
+      <p class="lead">Definição de escopo e regras do cartão, debate de dúvidas e detalhamento do funcionamento via PDV Fácil. Podemos marcar um bate papo?</p>
+
+      <p style="margin-top:20px;">
+        <strong>Marcio Guedes</strong><br />
+        <a href="mailto:marcio.guedes@giftpromo.com.br">marcio.guedes@giftpromo.com.br</a> · (11) 99371-7177<br />
+      </p>
+      <p class="note" style="margin-top:24px;">
+        <a href="https://www.giftpromo.com.br" target="_blank" rel="noopener">giftpromo.com.br</a>
+        · O pré-pago da sua empresa
+      </p>
+    </section>
+  </div>
+
+  <div class="toolbar">
+    <button type="button" id="prev">Anterior</button>
+    <button type="button" class="primary" id="next">Próxima seção</button>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll("section.slide")];
+    const dots = [...document.querySelectorAll(".nav-dots a")];
+    let idx = 0;
+    function go(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      slides[idx].scrollIntoView({ behavior: "smooth", block: "start" });
+      dots.forEach((d, j) => d.classList.toggle("active", j === idx));
+    }
+    document.getElementById("prev").onclick = () => go(idx - 1);
+    document.getElementById("next").onclick = () => go(idx + 1);
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const i = slides.indexOf(e.target);
+          if (i >= 0) { idx = i; dots.forEach((d, j) => d.classList.toggle("active", j === i)); }
+        }
+      });
+    }, { threshold: 0.45 });
+    slides.forEach((s) => obs.observe(s));
+    go(0);
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "ArrowRight" || ev.key === "PageDown") go(idx + 1);
+      if (ev.key === "ArrowLeft" || ev.key === "PageUp") go(idx - 1);
+    });
+  </script>
+</body>
+</html>
